@@ -46,3 +46,20 @@ document.querySelectorAll('form.js-form').forEach((form) => {
     }
   });
 });
+
+// Sticky mobile buttons: show after the hero, hide near the booking section
+const stickyCta = document.getElementById('sticky-cta');
+if (stickyCta) {
+  document.body.classList.add('has-sticky');
+  const book = document.getElementById('book');
+  const updateSticky = () => {
+    const pastHero = window.scrollY > window.innerHeight * 0.8;
+    const atBook = book && book.getBoundingClientRect().top < window.innerHeight * 0.6;
+    const show = pastHero && !atBook;
+    stickyCta.classList.toggle('show', show);
+    stickyCta.setAttribute('aria-hidden', show ? 'false' : 'true');
+    stickyCta.querySelectorAll('a').forEach((a) => a.tabIndex = show ? 0 : -1);
+  };
+  window.addEventListener('scroll', updateSticky, { passive: true });
+  updateSticky();
+}

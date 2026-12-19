@@ -63,3 +63,31 @@ if (stickyCta) {
   window.addEventListener('scroll', updateSticky, { passive: true });
   updateSticky();
 }
+
+// Start Here: write an Instagram DM from the visitor's answers
+const dmBtn = document.getElementById('dm-me');
+if (dmBtn) {
+  const dmHelp = document.getElementById('dm-help');
+  dmBtn.addEventListener('click', async () => {
+    const form = dmBtn.closest('form');
+    const picked = form.querySelector('input[name="interest"]:checked');
+    const name = (form.querySelector('[name="name"]').value || '').trim().split(' ')[0];
+    const goals = (form.querySelector('[name="message"]').value || '').trim();
+    const wants = {
+      'Peptides': "I'm interested in ordering peptides with you",
+      'Coaching (The Era or 1:1)': "I'm interested in coaching with you",
+      'Brand Partner': "I'm interested in building with you on your team",
+      'All of it': "I'm interested in all of it, honestly"
+    };
+    let msg = 'Hi Devyn! ' + (name ? "I'm " + name + '. ' : '') +
+      'I found you through Hot, Healed & Highly Paid. ' +
+      (picked ? wants[picked.value] || "I'm ready for my next era" : "I'm ready for my next era") + '.';
+    if (goals) msg += ' ' + goals;
+    let copied = false;
+    try { await navigator.clipboard.writeText(msg); copied = true; } catch (e) {}
+    dmHelp.textContent = copied
+      ? 'Copied! Paste it in the chat that just opened and hit send. 💋'
+      : 'Copy this and send it to @realhousewifeofmb: "' + msg + '"';
+    window.open('https://ig.me/m/realhousewifeofmb', '_blank', 'noopener');
+  });
+}

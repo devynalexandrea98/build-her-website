@@ -365,3 +365,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; mar
   .me-ba { grid-template-columns: 1fr; gap: 36px; margin-top: 64px; }
   .me-ba-pair { gap: 8px; padding: 8px; }
 }
+
+/* Numbers: upright and slightly heavier so 4s read clearly on phones */
+.result figcaption strong, .me-ba-stats strong { font-style: normal; font-weight: 500; font-optical-sizing: none; font-variation-settings: 'opsz' 6; }
